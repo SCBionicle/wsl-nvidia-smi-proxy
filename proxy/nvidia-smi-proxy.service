@@ -1,0 +1,11 @@
+[Unit]
+Description=WSL2 Host nvidia-smi.exe Unix Socket Proxy
+After=network.target
+
+[Service]
+ExecStart=/usr/bin/python3 /usr/local/bin/nvidia-smi-proxy.py
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target
