@@ -76,3 +76,4 @@ flowchart LR
 
 - **GPU Visibility:** `nvidia-smi.exe` on the Windows host reports all GPUs on the machine regardless of `CUDA_VISIBLE_DEVICES`. This is expected when the WSL2 node owns all GPUs on the host.
 - **Bare-Metal Linux Migration:** Once the GPU node moves off WSL2 to bare-metal Linux, stop passing `-c docker-compose.wsl.yaml` at deploy time. No edits to the main `docker-compose.yaml` are needed.
+- **Limited Mitigation:** This only addresses programs that call nvidia-smi directly. It does not address programs that use the NVML library directly.
